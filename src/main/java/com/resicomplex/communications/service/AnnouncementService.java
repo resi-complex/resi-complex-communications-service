@@ -30,6 +30,9 @@ public class AnnouncementService implements IAnnouncementService {
         a.setTargetScope(request.targetScope());
         a.setPublishedBy(request.publishedBy());
         a.setStatus("PUBLISHED");
+        a.setUrgencyLevel(request.urgencyLevel() != null && !request.urgencyLevel().isBlank()
+                ? request.urgencyLevel()
+                : "NORMAL");
         a.setCreatedAt(LocalDateTime.now());
         return toResponse(repository.save(a));
     }
@@ -61,6 +64,9 @@ public class AnnouncementService implements IAnnouncementService {
         a.setTitle(request.title());
         a.setContent(request.content());
         a.setTargetScope(request.targetScope());
+        if (request.urgencyLevel() != null && !request.urgencyLevel().isBlank()) {
+            a.setUrgencyLevel(request.urgencyLevel());
+        }
         return toResponse(repository.save(a));
     }
 
@@ -76,6 +82,6 @@ public class AnnouncementService implements IAnnouncementService {
 
     private AnnouncementResponse toResponse(Announcement a) {
         return new AnnouncementResponse(a.getId(), a.getTitle(), a.getContent(), a.getTargetScope(),
-                a.getPublishedBy(), a.getStatus(), a.getCreatedAt());
+                a.getPublishedBy(), a.getStatus(), a.getUrgencyLevel(), a.getCreatedAt());
     }
 }

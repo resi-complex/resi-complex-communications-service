@@ -35,6 +35,9 @@ public class Announcement {
     @Column(name = "status", nullable = false, length = 20)
     private String status;
 
+    @Column(name = "urgency_level", nullable = false, length = 20)
+    private String urgencyLevel;
+
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 }

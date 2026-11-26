@@ -9,5 +9,6 @@ public record AnnouncementResponse(
         String targetScope,
         String publishedBy,
         String status,
+        String urgencyLevel,
         LocalDateTime createdAt) {
 }
